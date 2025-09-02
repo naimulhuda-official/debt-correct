@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debt Correct - Compassionate Debt Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Lato:wght@300;400;700&family=Poppins:wght@400;500;600&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Color Variables based on client's palette */
+        :root {
+            /* Primary Colors */
+            --dark-red: #3b0b0b;
+            --deep-red: #4d0716;
+            --warm-red: #7f200e;
+            --berry: #501B25;
+            
+            /* Neutral Colors */
+            --cool-gray: #A4B6C5;
+            --dusty-rose: #AD746D;
+            --dark-teal: #1E4240;
+            --warm-brown: #7B5E4E;
+            --tan: #A97953;
+            --light-tan: #C19B86;
+            --slate: #706C61;
+            --cream: #F6F2E9;
+            
+            /* Dark Colors */
+            --dark-purple: #272030;
+            --near-black: #121212;
+            --dark-gray: #2C2C2C;
+            --medium-gray: #767070;
+            --light-gray: #ACABA9;
+            --pale-gray: #E1E1E1;
+            
+            /* Brand Colors (from client requirement) */
+            --brand-red: #7f200e;
+            --brand-green: #1E4240;
+            
+            /* Assigned Roles */
+            --bg-primary: var(--near-black);
+            --bg-secondary: var(--dark-gray);
+            --bg-cards: var(--dark-purple);
+            --text-primary: var(--cream);
+            --text-secondary: var(--pale-gray);
+            --accent-primary: var(--brand-red);
+            --accent-secondary: var(--brand-green);
+            --accent-warm: var(--tan);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-secondary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        h1 {
+            font-weight: 700;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Page Container */
+        .page-container {
+            display: none;
+            animation: fadeIn 0.5s ease;
+            padding-top: 80px;
+            min-height: 100vh;
+        }
+        
+        .page-active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--dark-red) 0%, var(--deep-red) 50%, var(--berry) 100%);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav li {
+            margin-left: 1.5rem;
+            position: relative;
+        }
+        
+        nav a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        nav a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--accent-warm);
+            transition: width 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--accent-warm);
+            transform: translateY(-2px);
+        }
+        
+        nav a:hover:after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 80%;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--dark-red) 0%, var(--deep-red) 100%);
+            z-index: 1000;
+            padding: 5rem 2rem;
+            transition: left 0.4s ease;
+            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .mobile-menu.active {
+            left: 0;
+        }
+        
+        .mobile-menu ul {
+            list-style: none;
+        }
+        
+        .mobile-menu li {
+            margin-bottom: 1.5rem;
+        }
+        
+        .mobile-menu a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            display: block;
+            padding: 0.5rem 0;
+            transition: all 0.3s;
+        }
+        
+        .mobile-menu a:hover {
+            transform: translateX(10px);
+            color: var(--accent-warm);
+        }
+        
+        .close-menu {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 6rem 0 5rem;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1973&q=80') no-repeat center center/cover;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            animation: fadeInUp 1.2s ease;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+            margin: 0.5rem;
+            animation: fadeInUp 1.4s ease;
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent-primary);
+            color: var(--text-primary);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--warm-red);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--text-primary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 5rem 0;
+            background-color: var(--bg-secondary);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            display: inline-block;
+            padding-bottom: 0.5rem;
+            position: relative;
+        }
+        
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 3px;
+            background-color: var(--accent-primary);
+            bottom: 0;
+            left: 25%;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background-color: var(--bg-cards);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s;
+            opacity: 0;
+            transform: translateY(20px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--accent-warm);
+            margin-bottom: 1rem;
+        }
+        
+        .service-card h3 {
+            color: var(--accent-warm);
+            margin-bottom: 1rem;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* About Section */
+        .about {
+            padding: 5rem 0;
+            background-color: var(--dark-teal);
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .about-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Process Section */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .process-step {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--bg-cards);
+            border-radius: 10px;
+            transition: transform 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .process-step:hover {
+            transform: translateY(-5px);
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: var(--accent-primary);
+            color: var(--text-primary);
+            border-radius: 50%;
+            line-height: 40px;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 5rem 0;
+            background-color: var(--bg-secondary);
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .testimonial-card {
+            background-color: var(--bg-cards);
+            border-radius: 10px;
+            padding: 2rem;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .testimonial-card:before {
+            content: '"';
+            font-size: 5rem;
+            color: var(--accent-primary);
+            opacity: 0.2;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-family: serif;
+        }
+        
+        .testimonial-text {
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+        
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        
+        /* CTA Section */
+        .cta {
+            padding: 5rem 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2071&q=80') no-repeat center center/cover;
+            text-align: center;
+        }
+        
+        .cta h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .cta p {
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            font-size: 1.2rem;
+        }
+        
+        /* Service Detail */
+        .service-detail {
+            padding: 2rem;
+            background-color: var(--bg-cards);
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-detail h3 {
+            color: var(--accent-warm);
+            margin-bottom: 1rem;
+        }
+        
+        .faq-item {
+            margin-bottom: 1.5rem;
+            background-color: var(--bg-cards);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .faq-question {
+            padding: 1.5rem;
+            background-color: var(--dark-teal);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            padding: 1.5rem;
+        }
+        
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .team-member {
+            text-align: center;
+            background-color: var(--bg-cards);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .team-member:hover {
+            transform: translateY(-5px);
+        }
+        
+        .team-member img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .team-info {
+            padding: 1.5rem;
+        }
+        
+        /* Contact Form */
+        .contact-form {
+            background-color: var(--bg-cards);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--medium-gray);
+            border-radius: 5px;
+            background-color: var(--dark-gray);
+            color: var(--text-primary);
+            font-family: 'Lato', sans-serif;
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+        }
+        
+        /* Blog Grid */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .blog-card {
+            background-color: var(--bg-cards);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .blog-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .blog-content {
+            padding: 1.5rem;
+        }
+        
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: var(--light-gray);
+        }
+        
+        /* Single Post */
+        .single-post {
+            background-color: var(--bg-cards);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .post-header {
+            margin-bottom: 2rem;
+        }
+        
+        .post-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            color: var(--light-gray);
+        }
+        
+        .post-content {
+            line-height: 1.8;
+        }
+        
+        .post-content img {
+            max-width: 100%;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-purple);
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            color: var(--accent-warm);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-warm);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--bg-cards);
+            border-radius: 50%;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--accent-primary);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--medium-gray);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .services-grid,
+            .testimonial-grid,
+            .process-steps,
+            .team-grid,
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <!-- Using a financial guidance logo as a placeholder for the real logo -->
+                <img src="https://cdn-icons-png.flaticon.com/512/1001/1001373.png" alt="Debt Correct Logo">
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="process">Our Process</a></li>
+                    <li><a href="#" class="nav-link" data-page="services">Services</a></li>
+                    <li><a href="#" class="nav-link" data-page="about">About Us</a></li>
+                    <li><a href="#" class="nav-link" data-page="stories">Client Stories</a></li>
+                    <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+                    <li><a href="#" class="nav-link" data-page="blog">Blog</a></li>
+                    <li><a href="#" class="nav-link" data-page="privacy">Privacy & Legal</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="close-menu">
+            <i class="fas fa-times"></i>
+        </button>
+        <ul>
+            <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+            <li><a href="#" class="nav-link" data-page="process">Our Process</a></li>
+            <li><a href="#" class="nav-link" data-page="services">Services</a></li>
+            <li><a href="#" class="nav-link" data-page="about">About Us</a></li>
+            <li><a href="#" class="nav-link" data-page="stories">Client Stories</a></li>
+            <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+            <li><a href="#" class="nav-link" data-page="blog">Blog</a></li>
+            <li><a href="#" class="nav-link" data-page="privacy">Privacy & Legal</a></li>
+        </ul>
+    </div>
+
+    <!-- Home Page -->
+    <div id="home" class="page-container page-active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Regain Control of Your Finances</h1>
+                <p>Empathetic, Professional Debt Solutions Tailored for You</p>
+                <a href="#" class="btn btn-primary" data-page="contact">Start Your Journey</a>
+                <a href="#" class="btn btn-secondary" data-page="about">Learn More About Us</a>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="services">
+            <div class="container">
+                <div class="section-title">
+                    <h2>How We Help</h2>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </div>
+                        <h3>Sequestration</h3>
+                        <p>A fresh start when debt feels overwhelming. We guide you through the process with compassion and expertise.</p>
+                        <a href="#" class="btn btn-secondary" data-page="services">Learn More</a>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Liquidation</h3>
+                        <p>Closing one chapter and starting a new one, with guidance every step of the way toward financial freedom.</p>
+                        <a href="#" class="btn btn-secondary" data-page="services">Learn More</a>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <h3>Rehabilitation</h3>
+                        <p>Restoring dignity and helping people rebuild. We create personalized plans for sustainable financial health.</p>
+                        <a href="#" class="btn btn-secondary" data-page="services">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Who We Are</h2>
+                </div>
+                <div class="about-content">
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2070&q=80" alt="Debt Correct Team">
+                    </div>
+                    <div class="about-text">
+                        <h3>Compassionate Experts Who Understand</h3>
+                        <p>At Debt Correct, we believe that everyone deserves financial peace of mind. Our team of experienced professionals is dedicated to providing personalized solutions tailored to your unique situation.</p>
+                        <p>Many of us have walked a similar road, which is why we approach each client with empathy, respect, and without judgment. We're here to support you on your journey to financial freedom.</p>
+                        <a href="#" class="btn btn-primary" data-page="about">Meet Our Team</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Journey Map Preview -->
+        <section class="services">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Your Journey to Financial Freedom</h2>
+                </div>
+                <div class="process-steps">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="service-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3>Initial Contact</h3>
+                        <p>Reach out for a confidential, no-obligation consultation where we listen to your situation.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="service-icon">
+                            <i class="fas fa-search-dollar"></i>
+                        </div>
+                        <h3>Financial Assessment</h3>
+                        <p>We thoroughly analyze your financial situation to understand all available options.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="service-icon">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <h3>Solution Implementation</h3>
+                        <p>We implement the chosen strategy, handling all negotiations and paperwork on your behalf.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <div class="service-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Debt Reduction</h3>
+                        <p>Watch your debt decrease through our structured approach and ongoing support.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">5</div>
+                        <div class="service-icon">
+                            <i class="fas fa-unlock"></i>
+                        </div>
+                        <h3>Financial Freedom</h3>
+                        <p>Achieve the peace of mind that comes with being debt-free and in control of your finances.</p>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 3rem;">
+                    <a href="#" class="btn btn-primary" data-page="process">Explore Our Process</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Success Stories</h2>
+                </div>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"I felt seen, not judged. Debt Correct gave me hope again and a clear path forward when I felt completely overwhelmed."</p>
+                        <p class="testimonial-author">— Sarah M.</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"The team at Debt Correct was patient and explained everything in terms I could understand. I'm now on track to be debt-free in 18 months!"</p>
+                        <p class="testimonial-author">— James T.</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"Reaching out was the hardest step, but I'm so glad I did. The compassionate approach made all the difference in my financial recovery."</p>
+                        <p class="testimonial-author">— Maria L.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta">
+            <div class="container">
+                <h2>Take the First Step Toward Financial Freedom</h2>
+                <p>Call, WhatsApp, or send us a message—whatever works best for you. Our compassionate team is ready to listen and help you find the right solution.</p>
+                <a href="#" class="btn btn-primary" data-page="contact"><i class="fab fa-whatsapp"></i> Message Us on WhatsApp</a>
+                <a href="tel:5551234567" class="btn btn-secondary"><i class="fas fa-phone"></i> Call Now: (555) 123-4567</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Our Process Page -->
+    <div id="process" class="page-container">
+        <section class="hero">
+            <div class="container">
+                <h1>Our Process</h1>
+                <p>Clear, compassionate steps to help you achieve financial freedom</p>
+            </div>
+        </section>
+
+        <section class="services">
+            <div class="container">
+                <div class="section-title">
+                    <h2>How It Works</h2>
+                </div>
+                
+                <div class="process-steps">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="service-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3>Confidential Chat</h3>
+                        <p>We start with a no-obligation, judgment-free conversation about your financial situation. This is your safe space to share openly.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="service-icon">
+                            <i class="fas fa-road"></i>
+                        </div>
+                        <h3>Clear Explanation</h3>
+                        <p>We'll explain all your options in plain language, helping you understand each path forward without confusing financial jargon.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="service-icon">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <h3>You Decide</h3>
+                        <p>You choose the solution that feels right for you. We'll support your decision and guide you every step of the way.</p>
+                    </div>
+                </div>
+
+                <div class="section-title" style="margin-top: 5rem;">
+                    <h2>Helpful Resources</h2>
+                </div>
+
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <h3>Debt Assessment Guide</h3>
+                        <p>Understand your current financial situation with our straightforward assessment toolkit.</p>
+                        <a href="#" class="btn btn-secondary">Download PDF</a>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3>Options Handbook</h3>
+                        <p>Learn about all available debt solutions in simple, easy-to-understand language.</p>
+                        <a href="#" class="btn btn-secondary">Download PDF</a>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3>Preparation Checklist</h3>
+                        <p>Get organized with our step-by-step checklist for starting your debt-free journey.</p>
+                        <a href="#" class="btn btn-secondary">Download PDF</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <h2>Ready to Start Your Journey?</h2>
+                <p>Take the first step today toward a debt-free tomorrow. Our compassionate team is here to guide you.</p>
+                <a href="#" class="btn btn-primary" data-page="contact">Schedule Your Confidential Chat</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Services Page -->
+    <div id="services" class="page-container">
+        <section class="hero">
+            <div class="container">
+                <h1>Our Services</h1>
+                <p>Tailored solutions for your unique financial situation</p>
+            </div>
+        </section>
+
+        <section class="services">
+            <div class="container">
+                <div class="service-detail">
+                    <h2>Sequestration</h2>
+                    <p>Debt sequestration is a legal process that provides a structured way to manage and eventually eliminate your debts. It's designed for individuals who are overwhelmed by debt and need a fresh start.</p>
+                    
+                    <h3>How We Help</h3>
+                    <p>Our team will guide you through the entire sequestration process, ensuring you understand each step. We'll handle the complex paperwork, communicate with creditors on your behalf, and provide emotional support throughout the journey.</p>
+                    
+                    <h3>Who It's For</h3>
+                    <p>This solution is ideal for individuals with significant debt who have a regular income but need structured assistance to manage their financial obligations.</p>
+                    
+                    <a href="#" class="btn btn-primary" data-page="contact">Learn If This Is Right For You</a>
+                </div>
+
+                <div class="service-detail">
+                    <h2>Liquidation</h2>
+                    <p>Liquidation involves converting assets into cash to pay off outstanding debts. This approach helps you close one chapter of your financial life and start anew with a clean slate.</p>
+                    
+                    <h3>How We Help</h3>
+                    <p>We'll help you identify which assets can be liquidated, guide you through the process to maximize value, and ensure the proceeds are distributed fairly to creditors according to legal requirements.</p>
+                    
+                    <h3>Who It's For</h3>
+                    <p>This option works well for individuals with valuable assets who prefer to resolve their debt situation quickly rather than through a longer payment plan.</p>
+                    
+                    <a href="#" class="btn btn-primary" data-page="contact">Learn If This Is Right For You</a>
+                </div>
+
+                <div class="service-detail">
+                    <h2>Rehabilitation</h2>
+                    <p>Debt rehabilitation is a process that helps you restructure your debts into manageable payments while protecting your assets from liquidation. It focuses on helping you rebuild your financial health over time.</p>
+                    
+                    <h3>How We Help</h3>
+                    <p>We'll negotiate with your creditors to reduce interest rates, extend payment terms, or settle for less than the full amount owed. We'll also help you develop a sustainable budget and financial habits.</p>
+                    
+                    <h3>Who It's For</h3>
+                    <p>This solution is ideal for individuals with a steady income who need help restructuring their debts but want to avoid liquidation or sequestration.</p>
+                    
+                    <a href="#" class="btn btn-primary" data-page="contact">Learn If This Is Right For You</a>
+                </div>
+
+                <div class="section-title">
+                    <h2>Frequently Asked Questions</h2>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Will seeking help damage my credit score? <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>While some debt solutions may initially impact your credit score, the long-term benefits of becoming debt-free far outweigh temporary impacts. We'll help you understand all implications before you decide on any course of action.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        How long does the process typically take? <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The timeline varies based on your specific situation and the solution chosen. Some processes can be completed in a few months, while others may take several years. We'll provide a clear timeline during your consultation.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Is my information kept confidential? <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely. Client confidentiality is our top priority. We adhere to strict privacy policies and never share your information with anyone without your explicit permission, except as required by law for the debt resolution process.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <h2>Not Sure Which Solution Is Right For You?</h2>
+                <p>That's what we're here for! Schedule a confidential consultation, and we'll help you find the best path forward.</p>
+                <a href="#" class="btn btn-primary" data-page="contact">Schedule Your Consultation</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Us Page -->
+    <div id="about" class="page-container">
+        <section class="hero">
+            <div class="container">
+                <h1>About Debt Correct</h1>
+                <p>Compassionate guidance for your journey to financial freedom</p>
+            </div>
+        </section>
+
+        <section class="services">
+            <div class="container">
+                <div class="about-content">
+                    <div>
+                        <h2>Our Story</h2>
+                        <p>Debt Correct was founded in 2010 by financial advisor Michael Reynolds, who saw firsthand how traditional debt solutions often failed to address the emotional toll of financial struggle.</p>
+                        <p>After helping a close family member through a difficult debt situation, Michael realized that what people needed most was not just financial expertise, but compassion, understanding, and a non-judgmental approach to debt resolution.</p>
+                        <p>Today, Debt Correct has helped over 5,000 individuals and families find their path to financial freedom, always maintaining our core values of empathy, confidentiality, and respect.</p>
+                    </div>
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2070&q=80" alt="Our Founder">
+                    </div>
+                </div>
+
+                <div class="section-title">
+                    <h2>Our Values</h2>
+                </div>
+
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>Empathy</h3>
+                        <p>We understand that debt is more than just numbers—it affects every aspect of your life. We listen with compassion and without judgment.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h3>Confidentiality</h3>
+                        <p>Your financial information is kept strictly confidential. We create a safe space for you to share openly about your situation.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3>Respect</h3>
+                        <p>We treat every client with dignity and respect, recognizing the courage it takes to seek help with debt challenges.</p>
+                    </div>
+                </div>
+
+                <div class="section-title">
+                    <h2>Meet Our Team</h2>
+                </div>
+
+                <div class="team-grid">
+                    <div class="team-member">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2070&q=80" alt="Michael Reynolds">
+                        <div class="team-info">
+                            <h3>Michael Reynolds</h3>
+                            <p>Founder & Senior Financial Advisor</p>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1888&q=80" alt="Sarah Johnson">
+                        <div class="team-info">
+                            <h3>Sarah Johnson</h3>
+                            <p>Debt Solutions Specialist</p>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1887&q=80" alt="David Chen">
+                        <div class="team-info">
+                            <h3>David Chen</h3>
+                            <p>Client Support Manager</p>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1961&q=80" alt="Emily Rodriguez">
+                        <div class="team-info">
+                            <h3>Emily Rodriguez</h3>
+                            <p>Financial Counselor</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Client Stories Page -->
+    <div id="stories" class="page-container">
+        <section class="hero">
+            <div class="container">
+                <h1>Client Stories</h1>
+                <p>Real people, real journeys to financial freedom</p>
+            </div>
+        </section>
+
+        <section class="services">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Success Stories</h2>
+                </div>
+
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"I was drowning in $45,000 of credit card debt after a medical emergency. Debt Correct helped me create a manageable payment plan that fit my budget. Two years later, I'm debt-free and saving for the first time in my life."</p>
+                        <p class="testimonial-author">— James T.</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"After my divorce, I was left with overwhelming joint debts that I couldn't handle alone. The team at Debt Correct negotiated with creditors and helped me settle for less than I owed. I can finally sleep at night."</p>
+                        <p class="testimonial-author">— Maria L.</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"As a small business owner, COVID nearly destroyed me financially. Debt Correct helped me navigate business debt options I didn't know existed. They saved my business and my home."</p>
+                        <p class="testimonial-author">— Robert K.</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"I was embarrassed about my student loan debt and kept ignoring it until it became overwhelming. Debt Correct treated me with respect and helped me find a solution that worked with my teacher's salary."</p>
+                        <p class="testimonial-author">— Sarah M.</p>
+                    </div>
+                </div>
+
+                <div class="section-title">
+                    <h2>Before & After: Emotional Journey</h2>
+                </div>
+
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-frown"></i>
+                        </div>
+                        <h3>Before</h3>
+                        <p>Constant anxiety about debt collection calls</p>
+                        <p>Strained relationships with family due to financial stress</p>
+                        <p>Loss of sleep and affecting work performance</p>
+                        <p>Feeling hopeless about the future</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-smile"></i>
+                        </div>
+                        <h3>After</h3>
+                        <p>Peace of mind with a clear debt resolution plan</p>
+                        <p>Improved relationships and open communication about money</p>
+                        <p>Restful sleep and better focus at work</p>
+                        <p>Hope and excitement for financial future</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <h2>Ready to Write Your Success Story?</h2>
+                <p>Join the thousands who have found financial freedom with our compassionate guidance.</p>
+                <a href="#" class="btn btn-primary" data-page="contact">Start Your Journey Today</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page-container">
+        <section class="hero">
+            <div class="container">
+                <h1>Contact Us</h1>
+                <p>We're here to help, not judge. Reach out in whatever way feels most comfortable.</p>
+            </div>
+        </section>
+
+        <section class="services">
+            <div class="container">
+                <div class="about-content">
+                    <div class="contact-form">
+                        <h2>Send Us a Message</h2>
+                        <p>We'll reply within one business day.</p>
+                        
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name">Your Name</label>
+                                <input type="text" id="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone">
+                            </div>
+                            <div class="form-group">
+                                <label for="service">Service Interest</label>
+                                <select id="service">
+                                    <option value="">Select an option</option>
+                                    <option value="sequestration">Sequestration</option>
+                                    <option value="liquidation">Liquidation</option>
+                                    <option value="rehabilitation">Rehabilitation</option>
+                                    <option value="not-sure">Not sure yet</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Your Message</label>
+                                <textarea id="message" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </form>
+                    </div>
+                    
+                    <div>
+                        <h2>Other Ways to Connect</h2>
+                        
+                        <div class="service-detail">
+                            <h3><i class="fab fa-whatsapp"></i> WhatsApp</h3>
+                            <p>Message us directly on WhatsApp for quick responses:</p>
+                            <p><strong>+1 (555) 123-4567</strong></p>
+                            <a href="#" class="btn btn-secondary">Message on WhatsApp</a>
+                        </div>
+                        
+                        <div class="service-detail">
+                            <h3><i class="fas fa-phone"></i> Call Us</h3>
+                            <p>Speak directly with one of our debt specialists:</p>
+                            <p><strong>+1 (555) 123-4567</strong></p>
+                            <p>Monday-Friday: 9am-6pm EST</p>
+                            <a href="tel:5551234567" class="btn btn-secondary">Call Now</a>
+                        </div>
+                        
+                        <div class="service-detail">
+                            <h3><i class="fas fa-map-marker-alt"></i> Visit Our Office</h3>
+                            <p>Schedule an in-person consultation at our office:</p>
+                            <p><strong>123 Financial Freedom Ave, Suite 101<br>New York, NY 10001</strong></p>
+                            <a href="#" class="btn btn-secondary">Get Directions</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Blog Page -->
+    <div id="blog" class="page-container">
+        <section class="hero">
+            <div class="container">
+                <h1>Financial Wellness Blog</h1>
+                <p>Practical advice for managing debt and building financial health</p>
+            </div>
+        </section>
+
+        <section class="services">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Latest Articles</h2>
+                </div>
+
+                <div class="blog-grid">
+                    <div class="blog-card">
+                        <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2071&q=80" alt="Budgeting Tips">
+                        <div class="blog-content">
+                            <h3>How to Create a Budget That Actually Works</h3>
+                            <div class="blog-meta">
+                                <span><i class="far fa-calendar"></i> June 15, 2023</span>
+                                <span><i class="far fa-clock"></i> 5 min read</span>
+                            </div>
+                            <p>Practical steps for creating a sustainable budget that helps you manage debt and save for the future.</p>
+                            <a href="#" class="btn btn-secondary read-more" data-post="1">Read More</a>
+                        </div>
+                    </div>
+                    <div class="blog-card">
+                        <img src="https://images.unsplash.com/photo-1585518419759-7fe2e0fbf8a6?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&q=80" alt="Family Finance">
+                        <div class="blog-content">
+                            <h3>How to Talk to Your Family About Debt</h3>
+                            <div class="blog-meta">
+                                <span><i class="far fa-calendar"></i> May 28, 2023</span>
+                                <span><i class="far fa-clock"></i> 7 min read</span>
+                            </div>
+                            <p>Strategies for having difficult financial conversations with loved ones without shame or blame.</p>
+                            <a href="#" class="btn btn-secondary read-more" data-post="2">Read More</a>
+                        </div>
+                    </div>
+                    <div class="blog-card">
+                        <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2070&q=80" alt="Credit Score">
+                        <div class="blog-content">
+                            <h3>Understanding Credit Scores: A Beginner's Guide</h3>
+                            <div class="blog-meta">
+                                <span><i class="far fa-calendar"></i> April 12, 2023</span>
+                                <span><i class="far fa-clock"></i> 10 min read</span>
+                            </div>
+                            <p>Learn what affects your credit score and how to improve it, even while managing debt.</p>
+                            <a href="#" class="btn btn-secondary read-more" data-post="3">Read More</a>
+                        </div>
+                    </div>
+                    <div class="blog-card">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1974&q=80" alt="Financial Stress">
+                        <div class="blog-content">
+                            <h3>5 Ways to Reduce Financial Stress Immediately</h3>
+                            <div class="blog-meta">
+                                <span><i class="far fa-calendar"></i> March 30, 2023</span>
+                                <span><i class="far fa-clock"></i> 6 min read</span>
+                            </div>
+                            <p>Simple techniques to manage the anxiety that often accompanies financial challenges.</p>
+                            <a href="#" class="btn btn-secondary read-more" data-post="4">Read More</a>
+                        </div>
+                    </div>
+                    <div class="blog-card">
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2070&q=80" alt="Saving Money">
+                        <div class="blog-content">
+                            <h3>How to Save Money When You're Living Paycheck to Paycheck</h3>
+                            <div class="blog-meta">
+                                <span><i class="far fa-calendar"></i> February 18, 2023</span>
+                                <span><i class="far fa-clock"></i> 8 min read</span>
+                            </div>
+                            <p>Practical strategies for building savings even when money feels extremely tight.</p>
+                            <a href="#" class="btn btn-secondary read-more" data-post="5">Read More</a>
+                        </div>
+                    </div>
+                    <div class="blog-card">
+                        <img src="https://images.unsplash.com/photo-1579170053382-37d6e5f637f0?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2071&q=80" alt="Debt Options">
+                        <div class="blog-content">
+                            <h3>Debt Solutions Compared: Which Is Right For You?</h3>
+                            <div class="blog-meta">
+                                <span><i class="far fa-calendar"></i> January 5, 2023</span>
+                                <span><i class="far fa-clock"></i> 12 min read</span>
+                            </div>
+                            <p>A comprehensive comparison of different debt relief options and who they work best for.</p>
+                            <a href="#" class="btn btn-secondary read-more" data-post="6">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Single Post Page -->
+    <div id="single-post" class="page-container">
+        <section class="hero">
+            <div class="container">
+                <h1 id="post-title">How to Create a Budget That Actually Works</h1>
+                <div class="post-meta">
+                    <span><i class="far fa-calendar"></i> <span id="post-date">June 15, 2023</span></span>
+                    <span><i class="far fa-clock"></i> <span id="post-read-time">5</span> min read</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="services">
+            <div class="container">
+                <div class="single-post">
+                    <div class="post-content">
+                        <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2071&q=80" alt="Budgeting Tips">
+                        
+                        <p>Creating a budget is one of the most important steps toward financial health, especially when you're dealing with debt. But many people struggle to create a budget that they can actually stick to. In this article, we'll walk you through the process of creating a sustainable budget that works for your unique situation.</p>
+                        
+                        <h2>Why Most Budgets Fail</h2>
+                        <p>Before we dive into how to create a successful budget, it's important to understand why most budgets fail. The biggest reason is that people create budgets that are too restrictive or don't account for irregular expenses. A good budget should be flexible enough to accommodate real life while still guiding your spending decisions.</p>
+                        
+                        <h2>Step 1: Track Your Current Spending</h2>
+                        <p>You can't create an effective budget until you know where your money is currently going. For one month, track every single expense—yes, even that morning coffee. Use a notebook, spreadsheet, or budgeting app to categorize your spending.</p>
+                        
+                        <h2>Step 2: Categorize Your Expenses</h2>
+                        <p>Divide your expenses into categories:</p>
+                        <ul>
+                            <li><strong>Fixed essentials:</strong> Rent/mortgage, utilities, insurance, minimum debt payments</li>
+                            <li><strong>Variable essentials:</strong> Groceries, transportation, healthcare</li>
+                            <li><strong>Non-essentials:</strong> Dining out, entertainment, subscriptions</li>
+                            <li><strong>Future goals:</strong> Debt repayment beyond minimums, savings, investments</li>
+                        </ul>
+                        
+                        <h2>Step 3: Set Realistic Category Limits</h2>
+                        <p>Based on your tracking, set realistic limits for each category. If you currently spend $600 on groceries for your family, setting a $300 budget is setting yourself up for failure. Instead, look for gradual reductions that feel achievable.</p>
+                        
+                        <h2>Step 4: Use the 50/30/20 Rule as a Starting Point</h2>
+                        <p>Many financial experts recommend the 50/30/20 rule:</p>
+                        <ul>
+                            <li>50% of income toward essentials</li>
+                            <li>30% toward non-essentials</li>
+                            <li>20% toward savings and debt reduction</li>
+                        </ul>
+                        <p>Adjust these percentages based on your specific situation, especially if you have significant debt.</p>
+                        
+                        <h2>Step 5: Build in Flexibility</h2>
+                        <p>Life is unpredictable. Your budget should include some flexibility for unexpected expenses. Consider creating a "miscellaneous" category for these surprises.</p>
+                        
+                        <h2>Step 6: Review and Adjust Regularly</h2>
+                        <p>A budget isn't a set-it-and-forget-it tool. Review your budget monthly and adjust as needed. Did you underbudget for utilities? Overbudget for entertainment? Make adjustments for the next month.</p>
+                        
+                        <h2>Tools to Help You Succeed</h2>
+                        <p>Consider using budgeting tools like:</p>
+                        <ul>
+                            <li>Spreadsheets (Excel or Google Sheets)</li>
+                            <li>Budgeting apps (Mint, YNAB, EveryDollar)</li>
+                            <li>The envelope system (cash in categorized envelopes)</li>
+                        </ul>
+                        
+                        <p>Remember, the best budget is the one you'll actually use. Don't be afraid to experiment until you find a system that works for you.</p>
+                        
+                        <div class="cta" style="background: none; padding: 2rem 0; margin-top: 2rem;">
+                            <h2>Need Help Creating a Debt Management Plan?</h2>
+                            <p>Our financial counselors can help you create a personalized budget and debt repayment plan.</p>
+                            <a href="#" class="btn btn-primary" data-page="contact">Schedule a Free Consultation</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-title">
+                    <h2>Related Articles</h2>
+                </div>
+
+                <div class="blog-grid">
+                    <div class="blog-card">
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2070&q=80" alt="Saving Money">
+                        <div class="blog-content">
+                            <h3>How to Save Money When You're Living Paycheck to Paycheck</h3>
+                            <a href="#" class="btn btn-secondary read-more" data-post="5">Read More</a>
+                        </div>
+                    </div>
+                    <div class="blog-card">
+                        <img src="https://images.unsplash.com/photo-1585518419759-7fe2e0fbf8a6?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&q=80" alt="Family Finance">
+                        <div class="blog-content">
+                            <h3>How to Talk to Your Family About Debt</h3>
+                            <a href="#" class="btn btn-secondary read-more" data-post="2">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Privacy & Legal Page -->
+    <div id="privacy" class="page-container">
+        <section class="hero">
+            <div class="container">
+                <h1>Privacy & Legal</h1>
+                <p>Your privacy and confidentiality are our top priorities</p>
+            </div>
+        </section>
+
+        <section class="services">
+            <div class="container">
+                <div class="service-detail">
+                    <h2>Privacy Policy</h2>
+                    <p>At Debt Correct, we are committed to protecting your privacy and ensuring the confidentiality of your personal and financial information. This policy outlines how we collect, use, and safeguard your data.</p>
+                    
+                    <h3>Information We Collect</h3>
+                    <p>We collect information that you provide directly to us, including:</p>
+                    <ul>
+                        <li>Contact information (name, address, email, phone number)</li>
+                        <li>Financial information needed to assess your situation and provide solutions</li>
+                        <li>Documentation related to your debts and financial circumstances</li>
+                    </ul>
+                    
+                    <h3>How We Use Your Information</h3>
+                    <p>We use your information to:</p>
+                    <ul>
+                        <li>Assess your financial situation and recommend appropriate solutions</li>
+                        <li>Communicate with you about our services</li>
+                        <li>Negotiate with creditors on your behalf (with your authorization)</li>
+                        <li>Comply with legal and regulatory requirements</li>
+                    </ul>
+                    
+                    <h3>Information Sharing</h3>
+                    <p>We do not sell your personal information to third parties. We only share your information:</p>
+                    <ul>
+                        <li>With creditors and financial institutions as necessary to provide our services (with your authorization)</li>
+                        <li>With service providers who assist us in operating our business (under strict confidentiality agreements)</li>
+                        <li>When required by law or to protect our rights</li>
+                    </ul>
+                    
+                    <h3>Data Security</h3>
+                    <p>We implement industry-standard security measures to protect your information, including encryption, secure servers, and restricted access to personal data.</p>
+                </div>
+
+                <div class="service-detail">
+                    <h2>Terms of Service</h2>
+                    <p>By using our services, you agree to the following terms:</p>
+                    
+                    <h3>Services Provided</h3>
+                    <p>Debt Correct provides debt advisory and negotiation services. We are not a lender and do not provide legal advice. For legal advice regarding your specific situation, we recommend consulting with an attorney.</p>
+                    
+                    <h3>Client Responsibilities</h3>
+                    <p>As our client, you agree to:</p>
+                    <ul>
+                        <li>Provide accurate and complete information about your financial situation</li>
+                        <li>Inform us of any changes to your financial circumstances</li>
+                        <li>Make timely payments as agreed in your debt management plan</li>
+                        <li>Communicate with us promptly about any concerns or questions</li>
+                    </ul>
+                    
+                    <h3>Fees</h3>
+                    <p>Our fee structure will be clearly explained and agreed upon before we begin providing services. We never charge hidden fees.</p>
+                    
+                    <h3>Limitations of Service</h3>
+                    <p>While we strive to help all clients achieve debt relief, we cannot guarantee specific outcomes. Results depend on your individual circumstances, creditor policies, and economic factors.</p>
+                </div>
+
+                <div class="service-detail">
+                    <h2>Confidentiality Commitment</h2>
+                    <p>We understand that financial difficulties are personal and sensitive. We treat all client information with the utmost confidentiality:</p>
+                    <ul>
+                        <li>All staff members sign strict confidentiality agreements</li>
+                        <li>Client files are stored securely with limited access</li>
+                        <li>We never discuss your situation with anyone without your written authorization</li>
+                        <li>We use secure communication channels for all sensitive information</li>
+                    </ul>
+                    
+                    <p>If you have any questions about our privacy practices or terms of service, please contact us at <strong>privacy@debtcorrect.com</strong>.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Debt Correct</h3>
+                    <p>Compassionate debt solutions tailored to your unique situation. Regain control of your financial future with our expert guidance.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-page="process">Our Process</a></li>
+                        <li><a href="#" class="nav-link" data-page="services">Services</a></li>
+                        <li><a href="#" class="nav-link" data-page="about">About Us</a></li>
+                        <li><a href="#" class="nav-link" data-page="stories">Client Stories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="nav-link" data-page="services">Debt Sequestration</a></li>
+                        <li><a href="#" class="nav-link" data-page="services">Debt Liquidation</a></li>
+                        <li><a href="#" class="nav-link" data-page="services">Debt Rehabilitation</a></li>
+                        <li><a href="#" class="nav-link" data-page="services">Financial Counseling</a></li>
+                        <li><a href="#" class="nav-link" data-page="services">Credit Repair</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Financial Street, City, Country</li>
+                        <li><i class="fas fa-phone"></i> (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> help@debtcorrect.com</li>
+                        <li><i class="far fa-clock"></i> Mon-Fri: 9am-5pm</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Debt Correct. All rights reserved. | <a href="#" class="nav-link" data-page="privacy">Privacy Policy</a> | <a href="#" class="nav-link" data-page="privacy">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Page Navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu functionality
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const closeMenuBtn = document.querySelector('.close-menu');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.add('active');
+            });
+            
+            closeMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.remove('active');
+            });
+            
+            // Page navigation
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page-container');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetPage = this.getAttribute('data-page');
+                    
+                    // Hide all pages
+                    pages.forEach(page => {
+                        page.classList.remove('page-active');
+                    });
+                    
+                    // Show target page
+                    document.getElementById(targetPage).classList.add('page-active');
+                    
+                    // Close mobile menu if open
+                    mobileMenu.classList.remove('active');
+                    
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                });
+            });
+            
+            // Blog post navigation
+            const readMoreLinks = document.querySelectorAll('.read-more');
+            const singlePostPage = document.getElementById('single-post');
+            
+            readMoreLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const postId = this.getAttribute('data-post');
+                    
+                    // In a real application, you would fetch the post content based on postId
+                    // For this example, we'll just show the single post page
+                    
+                    // Hide all pages
+                    pages.forEach(page => {
+                        page.classList.remove('page-active');
+                    });
+                    
+                    // Show single post page
+                    singlePostPage.classList.add('page-active');
+                    
+                    // Close mobile menu if open
+                    mobileMenu.classList.remove('active');
+                    
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                });
+            });
+            
+            // FAQ accordion functionality
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    this.parentElement.classList.toggle('active');
+                });
+            });
+            
+            // Contact form submission
+            const contactForm = document.getElementById('contactForm');
+            
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Thank you for your message. We will get back to you within one business day.');
+                    contactForm.reset();
+                });
+            }
+            
+            // Animation on scroll for service cards
+            const serviceCards = document.querySelectorAll('.service-card');
+            
+            function checkScroll() {
+                serviceCards.forEach(card => {
+                    const cardPosition = card.getBoundingClientRect().top;
+                    const screenPosition = window.innerHeight / 1.3;
+                    
+                    if (cardPosition < screenPosition) {
+                        card.classList.add('visible');
+                    }
+                });
+            }
+            
+            // Initial check and add scroll event listener
+            checkScroll();
+            window.addEventListener('scroll', checkScroll);
+        });
+    </script>
+</body>
+</html>
